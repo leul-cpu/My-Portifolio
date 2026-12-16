@@ -1,47 +1,40 @@
-# Leul Abiti — Professional Portfolio
+# Leul Abiti — Portfolio
 
-A high-performance, premium editorial-style portfolio showcasing My works, a Full-Stack Developer and Hardware Engineer based in Addis Ababa, Ethiopia.
+Personal portfolio for Leul Abiti, web developer and video editor in Addis Ababa.
 
-## 🚀 Overview
+Live site: https://leul-cpu.github.io/My-Portifolio/
 
-This portfolio is designed to demonstrate expertise in delivering MVPs, scaling brands, and bridging the gap between software and hardware. It features a sleek, responsive design with interactive project previews and a dedicated focus on performance and typography.
+## Overview
 
-## 🛠️ Tech Stack
+Plain HTML, CSS, and JavaScript with no framework and no build step. Deploys to GitHub Pages via `.github/workflows/static.yml` on pushes to `main`.
 
-- **Frontend:** HTML5, CSS3 (Modern features like Custom Properties, Bento Grid, and Backdrop Filter), Vanilla JavaScript.
-- **Interactions:** Intersection Observer API for reveal animations, custom 3D tilt effects, and a responsive live preview modal engine.
-- **Design Aesthetic:** Premium Editorial (Light/Dark mode support).
+- `index.html` — All page content, metadata, structured data, and commented HTML templates for adding software projects, social accounts, and videos.
+- `styles.css` — Light palette (`#F7F6F0`, `#B4C2A9`, `#E1E7DA`, `#CC3420`, `#1E261D`, `#4A5A45`), 12-column grid, self-hosted Archivo variable font and subsetted Noto Sans Ethiopic.
+- `script.js` — Mobile menu, Selected work preview stage + playhead, and email copy button.
+- `download_thumbnails.py` — Fetches TikTok video cover images via TikTok's oEmbed API.
 
-## ✨ Key Features
+## Adding a new video
 
-- **Responsive Bento Grid:** A modern layout for showcasing selected works.
-- **Interactive Live Previews:** View projects directly within the portfolio using a built-in device simulator (Desktop/Mobile).
-- **Dark/Light Mode:** Seamless theme switching with system preference memory.
-- **Performance Optimized:** Built with vanilla technologies to ensure fast load times and high Core Web Vitals scores.
-- **Hardware-Software Focus:** Highlighting unique expertise in embedded systems and firmware development.
+1. Open `download_thumbnails.py` and add an entry to the `videos` list with the target filename (for example `edit-thumb-4.jpg`), the full TikTok video URL, and a title.
+2. Run the script to download the cover:
+   ```sh
+   python download_thumbnails.py
+   ```
+   Existing covers are skipped unless you pass `--force`. Note that TikTok oEmbed only returns covers for public videos.
+3. Convert or optimize the downloaded cover to WebP in `assets/` (e.g., `assets/edit-thumb-4.webp`), then copy the commented video template inside `index.html` under the matching account block and update the title, details, link, and image attributes.
 
-## 📂 Project Structure
+## Local preview
 
-- `index.html` — Main structure and content.
-- `styles.css` — Modern, modular styling with CSS variables.
-- `script.js` — Custom interaction logic and modal engine.
-- `IMG_0033.JPG` — Professional portrait.
+Open `index.html` in a browser or serve the folder locally:
 
-## 💻 Local Development
+```sh
+python -m http.server 8080
+```
 
-To run this project locally:
+## Contact
 
-1. Clone the repository.
-2. Open `index.html` in your favorite browser.
-3. (Optional) Use a local server like "Live Server" in VS Code for hot-reloading.
-
-## 📬 Contact
-
-- **Email:** leulabiti98@gmail.com
-- **X (Twitter):** [@leulleo8](https://x.com/leulleo8)
-- **Instagram:** [@leul_my2](https://instagram.com/leul_my2)
-- **Telegram:** [@llEUlllll](https://t.me/llEUlllll)
-- **GitHub:** [leul-cpu](https://github.com/leul-cpu)
-
----
-Built with precision by Leul Abiti.
+- Telegram: [@llEUlllll](https://t.me/llEUlllll)
+- Email: leulabiti97@gmail.com
+- GitHub: [leul-cpu](https://github.com/leul-cpu)
+- Instagram: [@leul_my2](https://instagram.com/leul_my2)
+- X: [@leulleo8](https://x.com/leulleo8)
